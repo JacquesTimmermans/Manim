@@ -1,0 +1,270 @@
+#
+# PYTHON + MANIM
+#
+# Triângulo de Pascal × Fibonacci
+# v7p0
+# 
+# Ter—Sex 17—20 fevereiro 2026
+# by 
+# j
+#
+
+from manim import *
+
+class PascalFibonacci(Scene):
+    def construct(self):
+
+        #
+        # Abertura
+        #
+
+        Cpz = Dot([-0.25,-1,0],color=WHITE)
+       
+        pA = Dot([-1.5,1.7,0],color=WHITE)
+        pB = Dot([-6,0.4,0],color=WHITE)
+        pC = Dot([-2.35,-0.3,0],color=WHITE)
+        pD = Dot([-0.25,-1,0],color=WHITE)
+        
+        m1 = Text("Math + Ars",font_size=40).next_to(pA, UR, buff=0.01)
+        m2 = Text("Pascal & Fibonacci",font_size=96).next_to(pB, UR, buff=0.01)
+        m3 = Text("Developed with Manim",font_size=30).next_to(pC, UR, buff=0.01)
+        m4 = MathTex(r"\copyright \, j").next_to(pD, UR, buff=0.01)
+      
+        self.add(m1)
+        self.add(m2)
+        self.add(m3)
+        self.add(m4)
+        
+        self.clear()
+      
+        proj = Text("Math + Ars",font_size=40)
+        tit = Text("Pascal & Fibonacci",font_size=96)
+        dev = Text("Developed with Manim",font_size=30)
+        rCpz = MathTex(r"\copyright \, j").next_to(Cpz, UR, buff=0.01)
+       
+        self.add(proj)
+        self.wait(1)
+
+        self.play(proj.animate.shift(UP * 2))
+        self.wait(1)
+        
+        self.add(tit)
+        self.wait(1)
+
+        self.play(tit.animate.shift(UP * 1))
+        self.wait(1)
+        
+        self.add(dev)
+        self.wait(1)
+
+        self.play(dev.animate.shift(UP * 0))
+        self.wait(1)
+        
+        self.play(Create(rCpz))
+        
+        self.wait(2)
+        
+        self.clear()
+
+        #
+        # Corpo
+        #
+
+        t1 = [ -3, -3, 0 ]
+        t2 = [ 3,-3, 0 ]
+        t3 = [ 0,2.2, 0 ]
+        
+        z1 = [ -0.1 + 0*1.0, -1.7, 0 ]
+        z2 = [ -0.1 + 1*1.0, -1.7, 0 ]
+        z3 = [ -0.1 + 2*1.0, -1.7, 0 ]
+        z4 = [ -0.1 + 3*1.0, -1.7, 0 ]
+        
+        pp1 = np.array([-3+0.2, -3+0.3, 0])
+        pp9 = np.array([-1.5+0.22,-2.134+0.3,0])
+        pp16 = np.array([0+0.22,-1.268+0.3,0])
+        pp22 = np.array([1.5+0.22,-0.402+0.3,0])
+        
+        px = Dot([0+0.22,0,0],color=YELLOW)
+        
+        p1 = Dot([-3,-3,0],color=YELLOW)
+        p2 = Dot([-2,-3,0],color=YELLOW)
+        p3 = Dot([-1,-3,0],color=YELLOW)
+        p4 = Dot([0,-3,0],color=YELLOW)
+        p5 = Dot([1,-3,0],color=YELLOW)
+        p6 = Dot([2,-3,0],color=YELLOW)
+        p7 = Dot([3,-3,0],color=YELLOW)
+
+        p8 = Dot([-2.5,-2.134,0],color=YELLOW)
+        p9 = Dot([-1.5,-2.134,0],color=YELLOW)
+        p10 = Dot([-0.5,-2.134,0],color=YELLOW)
+        p11 = Dot([0.5,-2.134,0],color=YELLOW)
+        p12 = Dot([1.5,-2.134,0],color=YELLOW)
+        p13 = Dot([2.5,-2.134,0],color=YELLOW)
+        
+        p14 = Dot([-2,-1.268,0],color=YELLOW)
+        p15 = Dot([-1,-1.268,0],color=YELLOW)
+        p16 = Dot([0,-1.268,0],color=YELLOW)
+        p17 = Dot([1,-1.268,0],color=YELLOW)
+        p18 = Dot([2,-1.268,0],color=YELLOW)
+        
+        p19 = Dot([-1.5,-0.402,0],color=YELLOW)
+        p20 = Dot([-0.5,-0.402,0],color=YELLOW)
+        p21 = Dot([0.5,-0.402,0],color=YELLOW)
+        p22 = Dot([1.5,-0.402,0],color=YELLOW)
+        
+        p23 = Dot([-1,0.464,0],color=YELLOW)
+        p24 = Dot([0,0.464,0],color=YELLOW)
+        p25 = Dot([1,0.464,0],color=YELLOW)
+        
+        p26 = Dot([-0.5,1.33,0],color=YELLOW)
+        p27 = Dot([0.5,1.33,0],color=YELLOW)
+        
+        p28 = Dot([0,2.2,0],color=YELLOW)
+        
+        Ttl = Dot([-3,3.3,0],color=YELLOW)
+        Cpy = Dot([-0.25,-4,0],color=YELLOW)
+        Rst = Dot([2.5,-0.402,0],color=YELLOW)
+        Frm = Dot([-2.5,0.8,0],color=YELLOW)
+        FrA = Dot([-3.0,-0.8,0],color=YELLOW)
+        FrB = Dot([-1.5,-2.0,0],color=YELLOW)
+        FrC = Dot([-0.25,-3.0,0],color=YELLOW)
+        FrA = Dot([-3.0,-0.8,0],color=YELLOW)
+        Frt = Dot([-1.6,3.3,0],color=YELLOW)
+        
+        # formula = MathTex(r\"[z^n]f(z) = \\frac{1}{2\\pi i}\\oint_{\\gamma} \\frac{f(z)}{z^{n+1}}~dz\")\
+        
+        r1 = Text("1").next_to(p1, UR, buff=0.01)
+        r2 = Text("6").next_to(p2, UR, buff=0.01)
+        r3 = Text("15").next_to(p3, UR, buff=0.01)
+        r4 = Text("20").next_to(p4, UR, buff=0.01)
+        r5 = Text("15").next_to(p5, UR, buff=0.01)  
+        r6 = Text("6").next_to(p6, UR, buff=0.01)  
+        r7 = Text("1").next_to(p7, UR, buff=0.01) 
+
+        r8 = Text("1").next_to(p8, UR, buff=0.01) 
+        r9 = Text("5").next_to(p9, UR, buff=0.01)
+        r10 = Text("10").next_to(p10, UR, buff=0.01) 
+        r11 = Text("10").next_to(p11, UR, buff=0.01)
+        r12 = Text("5").next_to(p12, UR, buff=0.01) 
+        r13 = Text("1").next_to(p13, UR, buff=0.01)
+        
+        r14 = Text("1").next_to(p14, UR, buff=0.01) 
+        r15 = Text("4").next_to(p15, UR, buff=0.01)
+        r16 = Text("6").next_to(p16, UR, buff=0.01) 
+        r17 = Text("4").next_to(p17, UR, buff=0.01)
+        r18 = Text("1").next_to(p18, UR, buff=0.01)
+        
+        r19 = Text("1").next_to(p19, UR, buff=0.01) 
+        r20 = Text("3").next_to(p20, UR, buff=0.01)
+        r21 = Text("3").next_to(p21, UR, buff=0.01) 
+        r22 = Text("1").next_to(p22, UR, buff=0.01)
+        
+        r23 = Text("1").next_to(p23, UR, buff=0.01) 
+        r24 = Text("2").next_to(p24, UR, buff=0.01)
+        r25 = Text("1").next_to(p25, UR, buff=0.01)
+        
+        r26 = Text("1").next_to(p26, UR, buff=0.01) 
+        r27 = Text("1").next_to(p27, UR, buff=0.01)
+        
+        r28 = Text("1").next_to(p28, UR, buff=0.01)
+        
+        rTtl = Text("Pascal & Fibonacci").next_to(Ttl, UR, buff=0.01)
+        rCpy = MathTex(r"\copyright \, j").next_to(Cpy, UR, buff=0.01)
+        rRst = MathTex("= F_7 = 13").next_to(Rst, UR, buff=0.01)
+        rFrm = MathTex("F_n = \\sum_{i=0}^{\\lfloor \\frac{1}{2}(n-1)\\rfloor} \\begin{pmatrix}n-i-1\\\i\end{pmatrix}").next_to(Frm, UR, buff=0.01)
+        rFrA = MathTex("F_7 = \\begin{pmatrix}{6}\\\{0}\end{pmatrix}+\\begin{pmatrix}{5}\\\{1}\end{pmatrix}+\\begin{pmatrix}{4}\\\{2}\end{pmatrix}+\\begin{pmatrix}{3}\\\{3}\end{pmatrix}").next_to(FrA, UR, buff=0.01)
+        rFrB = MathTex(r"F_7 = 1 \, + \, 5 \, + \, 6 + \, 1").next_to(FrB, UR, buff=0.01)                                        
+        rFrC = MathTex("F_7 = 13").next_to(FrC, UR, buff=0.01)
+        rFrt = MathTex(r"Pascal \, \& \, Fibonacci").next_to(Frt, UR, buff=0.01)
+        
+        Trg  = Polygon(t1,t2,t3,color=BLUE)
+    
+        c1 = Circle(radius=0.65, color=BLUE)
+        c2 = Circle(radius=0.65, color=BLUE)
+        c3 = Circle(radius=0.65, color=BLUE)
+        c4 = Circle(radius=0.65, color=BLUE)
+          
+        c1.move_to(pp1)
+        c2.move_to(pp9)
+        c3.move_to(pp16)
+        c4.move_to(pp22)
+        
+        w1 = Circle(radius=0.3, color=BLUE)
+        w2 = Circle(radius=0.3, color=BLUE)
+        w3 = Circle(radius=0.3, color=BLUE)
+        w4 = Circle(radius=0.3, color=BLUE)
+        
+        w1.move_to(z1)
+        w2.move_to(z2)
+        w3.move_to(z3)
+        w4.move_to(z4)
+        
+        #self.add(p1,p2,p3,p4,p5,p6,p7)
+        #self.add(p8,p9,p10,p11,p12,p13)
+        #self.add(p14,p15,p16,p17,p18)
+        #self.add(p19,p20,p21,p22)
+        #self.add(p23,p24,p25)
+        #self.add(p26,p27)
+        #self.add(p28)
+       
+        # self.add(rTtl)
+        
+        self.play(Create(rFrt))
+        self.add(r1,r2,r3,r4,r5,r6,r7)
+        self.add(r8,r9,r10,r11,r12,r13)
+        self.add(r14,r15,r16,r17,r18)
+        self.add(r19,r20,r21,r22)
+        self.add(r23,r24,r25)
+        self.add(r26,r27)
+        self.add(r28)
+        # self.play(Create(rCpy))
+       
+        # self.play(Broadcast(Trg, n_mobs=10, run_time=6))
+        
+        self.play(
+            Broadcast(Trg,
+                focal_point=px,
+                n_mobs=7,
+                lag_ratio=0.1,
+                run_time=3,
+                final_opacity=0 # Fica transparente no final
+            )
+        )
+        
+        self.play(Create(c1))
+        self.play(Create(c2))
+        self.play(Create(c3))
+        self.play(Create(c4))
+        self.play(Create(rRst))
+        
+        self.wait(2)
+        self.clear()
+        
+        self.play(Create(rFrt))
+        self.play(Create(rFrm))
+        self.play(Create(rFrA))
+        self.play(Create(rFrB))
+        
+        self.play(Create(w1))
+        self.play(Create(w2))
+        self.play(Create(w3))
+        self.play(Create(w4))
+        
+        self.play(Create(rFrC))
+        
+        self.wait(4)
+        self.clear()
+        
+        DrA = Dot([-5,1,0],color=WHITE)
+        DrB = Dot([-5,0,0],color=WHITE)
+        DrC = Dot([-2,-1,0],color=WHITE)
+        
+        rDiracA = Text("God used beautiful mathematics",font_size=36).next_to(DrA, UR, buff=0.01)
+        rDiracB = Text("in creating the world",font_size=36).next_to(DrB, UR, buff=0.01)
+        rDiracC = Text("Paul Adrien Maurice Dirac",font_size=24).next_to(DrC,UR,buff=0.01)
+                                                            
+        self.play(Create(rDiracA))
+        self.play(Create(rDiracB))
+        self.play(Create(rDiracC))
+        
+        self.wait(8)
